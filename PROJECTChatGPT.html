@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professional Portfolio - Project Charter (Draft)</title>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      --primary: #1e3a8a; /* deep blue */
+      --secondary: #f97316; /* orange */
+      --bg-light: #f9fafb;
+      --bg-dark: #1f2937;
+      --card-bg: #ffffff;
+      --text-dark: #1f2937;
+      --text-light: #f9fafb;
+      --text-muted: #4b5563;
+      --border-light: #e5e7eb;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.dark-mode {
+      background: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: white;
+      color: var(--primary);
+      border: none;
+      padding: 8px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* TOC */
+    .toc {
+      position: fixed;
+      top: 100px;
+      left: 20px;
+      background: var(--card-bg);
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 15px;
+      max-width: 220px;
+      z-index: 999;
+    }
+
+    .toc h4 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: var(--primary);
+    }
+
+    .toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 14px;
+      padding: 4px 0;
+    }
+
+    .toc a.active {
+      color: var(--secondary);
+      font-weight: bold;
+    }
+
+    @media (max-width: 900px) {
+      .toc { display: none; }
+    }
+
+    /* Student Info */
+    .student-info {
+      background: var(--card-bg);
+      padding: 20px;
+      margin: 30px 0;
+      border-left: 6px solid var(--primary);
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    /* Sections */
+    details {
+      background: var(--card-bg);
+      border-radius: 10px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      overflow: hidden;
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 18px 20px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(90deg, #f0f4ff, #e8f0ff);
+    }
+
+    summary:after {
+      content: "▼";
+      font-size: 14px;
+      transition: transform 0.3s ease;
+    }
+
+    details[open] summary:after {
+      transform: rotate(180deg);
+    }
+
+    /* Scope Cards */
+    .scope-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .scope-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* Deliverables Progress */
+    .progress-bar {
+      background: #e5e7eb;
+      border-radius: 5px;
+      overflow: hidden;
+      height: 8px;
+      margin-top: 5px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: var(--progress, 50%);
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      justify-content: space-between;
+      margin: 20px 0;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--primary);
+      z-index: 0;
+    }
+
+    .milestone {
+      position: relative;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .milestone::before {
+      content: "";
+      display: block;
+      width: 20px;
+      height: 20px;
+      background: var(--secondary);
+      border-radius: 50%;
+      margin: 0 auto 5px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="header">
+    <button class="theme-toggle" onclick="toggleTheme()">🌙 Toggle</button>
+    <h1>Professional Portfolio (Draft)</h1>
+    <p>Project Charter - Managing IT Projects Course</p>
+  </div>
+
+  <div class="toc">
+    <h4>📑 Sections</h4>
+    <a href="#sec1">Project Title</a>
+    <a href="#sec2">Vision & Mission</a>
+    <a href="#sec3">Business Case</a>
+    <a href="#sec4">Scope</a>
+    <a href="#sec5">Stakeholders</a>
+    <a href="#sec6">Deliverables</a>
+    <a href="#sec7">Budget</a>
+  </div>
+
+  <div class="container">
+
+    <div class="student-info">
+      <h3>Student Information</h3>
+      <p><strong>Name:</strong> Abner Bonilla</p>
+      <p><strong>Course:</strong> Managing IT Projects</p>
+      <p><strong>Semester:</strong> Fall 2025</p>
+    </div>
+
+    <details open id="sec1">
+      <summary><i class="fa-solid fa-file-alt"></i> Project Title & Description</summary>
+      <div class="section-content">
+        <p>This project focuses on creating a professional portfolio to showcase my skills, experiences, and academic work. The main purpose is to support career development and make it easier to present myself to potential employers.</p>
+      </div>
+    </details>
+
+    <details id="sec2">
+      <summary><i class="fa-solid fa-bullseye"></i> Vision, Mission & Strategy Alignment</summary>
+      <div class="section-content">
+        <p>Supports my mission of growing as an IT professional, aligning with job readiness and professional networking goals.</p>
+      </div>
+    </details>
+
+    <details id="sec3">
+      <summary><i class="fa-solid fa-briefcase"></i> Business Case & Justification</summary>
+      <div class="section-content">
+        <p>Portfolio will help in job applications, networking, and confidence building while practicing full project management.</p>
+      </div>
+    </details>
+
+    <details id="sec4">
+      <summary><i class="fa-solid fa-diagram-project"></i> High-Level Scope</summary>
+      <div class="section-content">
+        <div class="scope-grid">
+          <div class="scope-card in-scope"><h4>✅ In Scope</h4><p>Resume, portfolio, interviews, career plan, networking, mock interviews, final presentation.</p></div>
+          <div class="scope-card roadmap"><h4>🗺️ Roadmap</h4><p>Certifications, LinkedIn, professional network growth, internships.</p></div>
+          <div class="scope-card out-scope"><h4>❌ Out of Scope</h4><p>Graduate school, company-specific training, guaranteed full-time employment.</p></div>
+        </div>
+        <div class="timeline">
+          <div class="milestone">Start</div>
+          <div class="milestone">Midterm</div>
+          <div class="milestone">Final</div>
+        </div>
+      </div>
+    </details>
+
+    <details id="sec5">
+      <summary><i class="fa-solid fa-users"></i> Stakeholder Register</summary>
+      <div class="section-content">
+        <canvas id="stakeholderChart" height="200"></canvas>
+      </div>
+    </details>
+
+    <details id="sec6">
+      <summary><i class="fa-solid fa-box"></i> Deliverables</summary>
+      <div class="section-content">
+        <p>Polished Resume & Cover Letter</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:70%"></div></div>
+        <p>Digital Portfolio</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:40%"></div></div>
+      </div>
+    </details>
+
+    <details id="sec7">
+      <summary><i class="fa-solid fa-dollar-sign"></i> Budget Estimation</summary>
+      <div class="section-content">
+        <canvas id="budgetChart" height="150"></canvas>
+      </div>
+    </details>
+  </div>
+
+<script>
+function toggleTheme() {
+  document.body.classList.toggle("dark-mode");
+}
+
+// TOC Active Highlight
+const sections = document.querySelectorAll("details");
+const tocLinks = document.querySelectorAll(".toc a");
+window.addEventListener("scroll", () => {
+  let current = "";
+  sections.forEach(sec => {
+    const top = sec.offsetTop - 100;
+    if (scrollY >= top) current = sec.id;
+  });
+  tocLinks.forEach(link => {
+    link.classList.remove("active");
+    if (link.getAttribute("href").substring(1) === current) link.classList.add("active");
+  });
+});
+
+// Charts
+const ctxBudget = document.getElementById('budgetChart');
+new Chart(ctxBudget, {
+  type: 'pie',
+  data: {
+    labels: ['Domain & Hosting', 'Adobe CC', 'Stock Images', 'Workshops'],
+    datasets: [{
+      data: [60, 20, 5, 30],
+      backgroundColor: ['#1e3a8a', '#f97316', '#2563eb', '#f59e0b']
+    }]
+  }
+});
+
+const ctxStakeholder = document.getElementById('stakeholderChart');
+new Chart(ctxStakeholder, {
+  type: 'scatter',
+  data: {
+    datasets: [{
+      label: 'Stakeholders',
+      data: [
+        {x:5, y:5}, {x:3, y:5}, {x:4, y:4}, {x:2, y:3},
+      ],
+      backgroundColor: '#f97316'
+    }]
+  },
+  options: {
+    scales: {
+      x: { title: { display: true, text: 'Power'} },
+      y: { title: { display: true, text: 'Interest'} }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
